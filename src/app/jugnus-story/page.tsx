@@ -147,9 +147,9 @@ export default function JugnusStory() {
                         />
                     </div>
 
-                    <p className="text-[#AC1514] text-left text-sm md:text-base">
-                        <a href="https://twitter.com/Zohra_Ahmed_/status/1461023450319970304" className="hover:underline">You can read the full Twitter thread (and its responses) here.</a>
-                    </p>
+                    <h2 className="text-[#AC1514] text-center font-extrabold text-xl md:text-2xl mt-12 mb-8">
+                        <a href="https://twitter.com/Zohra_Ahmed_/status/1461023450319970304" target="_blank" rel="noopener noreferrer" className="hover:underline">You can read the full Twitter thread (and its responses) here.</a>
+                    </h2>
 
                     <p>
                         I decided to microblog my pain and the rage seething through me. Never in my wildest dreams did I expect the response that I got. Thousands of people answered back, showing support and sharing their own stories of witnessing domestic violence within their families and immediate social circle(s). It was a surreal experience.

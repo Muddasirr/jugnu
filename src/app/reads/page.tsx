@@ -1,4 +1,5 @@
 import BookGallery from "@/components/BookGallery";
+import BookClubSignup from "@/components/BookClubSignup";
 
 const books = [
     {
@@ -318,6 +319,9 @@ export default function ReadsPage() {
                         Simply sign up online to become part of the Jugnu Reads community. You will receive regular updates about our upcoming books, reading guides and discussion dates. You can also vote for the book of your choice!
                     </p>
                 </section>
+
+                {/* Sign Up Section */}
+                <BookClubSignup />
 
                 {/* Book Gallery Section */}
                 <section className="pt-8">

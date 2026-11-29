@@ -9,6 +9,10 @@ const XIcon: React.FC<IconProps> = ({ className }) => (
   </svg>
 );
 
+/** The Jugnu Project newsletter is published on LinkedIn */
+export const NEWSLETTER_URL =
+  "https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7218865597005053952";
+
 export const socialLinks: { label: string; href: string; Icon: React.FC<IconProps>; filled?: boolean }[] = [
   { label: "Instagram", href: "https://www.instagram.com/thejugnuproject", Icon: Instagram },
   { label: "Facebook", href: "https://www.facebook.com/@thejugnuproject", Icon: Facebook, filled: true },

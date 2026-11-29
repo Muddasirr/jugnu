@@ -1,30 +1,38 @@
 "use client"
 
 import { useState, useEffect, useRef, useCallback } from "react"
+import { IMPACT_GALLERY_IMAGES } from "@/lib/publicAssets"
 
 export default function JugnuCarouselSection() {
-  const baseSlides = [
-    {
-      id: 1,
-      image: "/carousel1.png",
-      alt: "Group of women in traditional clothing",
-    },
-    {
-      id: 2,
-      image: "/carousel2.png",
-      alt: "Women in traditional headwear",
-    },
-    {
-      id: 3,
-      image: "/carousel3.png",
-      alt: "Woman in maroon hijab",
-    },
-    {
-      id: 4,
-      image: "/carousel4.png",
-      alt: "Portrait of woman",
-    },
-  ]
+  const [cmsImages, setCmsImages] = useState<string[]>([])
+
+  // Same source as the Impact Gallery on /our-impact (CMS items first, static list as fallback)
+  useEffect(() => {
+    fetch("/cms/impact/items.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setCmsImages(data.filter((i) => i.image).map((i) => i.image as string))
+        }
+      })
+      .catch(() => undefined)
+  }, [])
+
+  const baseSlides = (cmsImages.length > 0 ? cmsImages : IMPACT_GALLERY_IMAGES).map((image, i) => ({
+    id: i + 1,
+    image,
+    alt: `The Jugnu Project impact photo ${i + 1}`,
+  }))
+
+  // 2 photos per view on phones, 4 from md up
+  const [perView, setPerView] = useState(4)
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)")
+    const update = () => setPerView(mq.matches ? 4 : 2)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
 
   // Triple the slides for seamless infinite looping
   const slides = [...baseSlides, ...baseSlides, ...baseSlides]
@@ -99,17 +107,17 @@ export default function JugnuCarouselSection() {
         <div className="relative">
           <div className="overflow-hidden">
             <div className="relative w-full">
-              {/* Slides - 4 items visible at once */}
+              {/* Slides - 2 visible on phones, 4 from md up */}
               <div
                 ref={sliderRef}
                 className={`flex ${isTransitioning ? "transition-transform duration-500 ease-out" : ""}`}
                 style={{
-                  transform: `translateX(-${currentSlide * 25}%)`,
+                  transform: `translateX(-${(currentSlide * 100) / perView}%)`,
                 }}
                 onTransitionEnd={handleTransitionEnd}
               >
                 {slides.map((slide, index) => (
-                  <div key={`${slide.id}-${index}`} className="w-1/4 flex-shrink-0 px-2">
+                  <div key={`${slide.id}-${index}`} className="w-1/2 md:w-1/4 flex-shrink-0 px-2">
                     <div className="relative w-full aspect-square rounded-lg overflow-hidden">
                       <img
                         src={slide.image || "/placeholder.svg"}

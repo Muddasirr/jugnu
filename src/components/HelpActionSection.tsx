@@ -54,7 +54,7 @@ export default function HelpActionSection() {
                     <Link href="/familyviolence" target="_blank" rel="noopener noreferrer" className="flex flex-col group cursor-pointer">
                         <div className="bg-[#000000] text-white text-center py-8 px-6 mb-4 h-32 flex items-center justify-center group-hover:bg-[#1A1A1A] transition-colors">
                             <p className="text-base md:text-lg font-semibold leading-tight">
-                                I want to understand family<br />/ domestic violence
+                                I want to understand<br /><span className="whitespace-nowrap">family / domestic violence</span>
                             </p>
                         </div>
                         <p className="text-sm md:text-base text-black text-center leading-relaxed">

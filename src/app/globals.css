@@ -18,6 +18,7 @@
   --color-foreground: var(--foreground);
   --font-sans: 'Roboto', sans-serif;
   --font-mono: var(--font-geist-mono);
+  --animate-marquee: marquee 40s linear infinite;
 }
 
 /* Apply global theme */
@@ -89,6 +90,52 @@ body {
 
   100% {
     transform: translateX(-100%);
+  }
+}
+
+@keyframes hero-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.hero-content-in > * {
+  animation: hero-content-in 0.7s ease-out both;
+}
+
+.hero-content-in > *:nth-child(2) { animation-delay: 0.1s; }
+.hero-content-in > *:nth-child(3) { animation-delay: 0.2s; }
+.hero-content-in > *:nth-child(4) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content-in > * {
+    animation: none;
   }
 }
 

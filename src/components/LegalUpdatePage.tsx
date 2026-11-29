@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { NEWSLETTER_URL } from "@/lib/socialLinks";
 
 type JudgementItem = {
   id?: string;
@@ -96,8 +97,11 @@ const LegalUpdatePage: React.FC = () => {
           </div>
           <p className="text-lg md:text-xl text-black leading-relaxed text-justify">
             We regularly update this page to keep you informed. To receive legal updates
-            directly to your inbox, you can sign up for our newsletter, or follow us on
-            social media.
+            directly, you can{" "}
+            <a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" className="text-[#AC1514] font-semibold underline">
+              subscribe to our newsletter on LinkedIn
+            </a>
+            , or follow us on social media.
           </p>
         </div>
       </section>

@@ -1,5 +1,5 @@
-import { Gift, Mail, Candy, Phone, MapPin } from "lucide-react";
-import { socialLinks } from "@/lib/socialLinks";
+import { Gift, Mail, Candy, Phone, MapPin, Linkedin, ArrowUpRight } from "lucide-react";
+import { socialLinks, NEWSLETTER_URL } from "@/lib/socialLinks";
 
 const Footer = () => {
   return (
@@ -23,24 +23,29 @@ const Footer = () => {
       </div>
 
       {/* Newsletter Section */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 py-16 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 py-16 md:py-20 text-center">
+        <span className="inline-flex items-center gap-2 bg-white/15 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-5">
+          <Linkedin className="w-3.5 h-3.5 fill-current" aria-hidden />
+          Newsletter on LinkedIn
+        </span>
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
           Subscribe to our Newsletter
         </h2>
-        <p className="max-w-3xl mx-auto mb-8 text-sm md:text-base leading-relaxed">
-          Subscribe to our newsletter to stay updated with the latest news, exclusive content, and special offers. Join our
-          community and be the first to know about exciting events and opportunities. Don't miss out—sign up today!
+        <p className="max-w-2xl mx-auto mb-8 text-sm md:text-base leading-relaxed text-white/90">
+          Get the latest news, legal updates, resources and events from The Jugnu Project.
+          Our newsletter is published on LinkedIn &mdash; subscribe there and new editions
+          will reach you directly.
         </p>
-      <div className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto justify-center items-center">
-          <input
-            type="email"
-            placeholder="Enter your email address"
-            className="bg-transparent border-2 border-white/50 text-white placeholder:text-white/70 rounded-full px-6 h-12 flex-1 focus:outline-none focus:border-white focus:ring-2 focus:ring-white/30"
-          />
-          <button className="bg-[white] text-[black] hover:bg-white/90 rounded-full px-8 h-12 font-bold uppercase transition-colors cursor-pointer">
-            SUBSCRIBE
-          </button>
-        </div>
+        <a
+          href={NEWSLETTER_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 bg-white text-black hover:bg-white/90 rounded-full px-8 h-12 font-bold uppercase transition-colors w-full sm:w-auto max-w-xs sm:max-w-none"
+        >
+          <Linkedin className="w-5 h-5 text-[#0A66C2] fill-current" aria-hidden />
+          Subscribe on LinkedIn
+          <ArrowUpRight className="w-4 h-4" aria-hidden />
+        </a>
       </div>
 
       {/* Links Section */}
@@ -55,7 +60,7 @@ const Footer = () => {
             <li><a href="#" className="hover:underline text-sm uppercase tracking-wide">Donate</a></li>
             <li><a href="#" className="hover:underline text-sm uppercase tracking-wide">Podcast</a></li>
             <li><a href="#" className="hover:underline text-sm uppercase tracking-wide">Contact</a></li>
-            <li><a href="#" className="hover:underline text-sm uppercase tracking-wide">Newsletter</a></li>
+            <li><a href={NEWSLETTER_URL} target="_blank" rel="noopener noreferrer" className="hover:underline text-sm uppercase tracking-wide">Newsletter</a></li>
           </ul>
         </div>
 
@@ -78,18 +83,19 @@ const Footer = () => {
           <ul className="space-y-4">
             <li className="flex items-center gap-3">
               <Phone className="w-5 h-5 flex-shrink-0" />
-              <span className="text-sm">Call Us: (833) Recruit (833) 732-7848</span>
+              <a href="https://wa.me/923341122014" target="_blank" rel="noopener noreferrer" className="text-sm hover:underline">
+                0334-1122014 (WhatsApp only)
+              </a>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-5 h-5 flex-shrink-0" />
-              <span className="text-sm">Email: info@1-800-hotels.com</span>
+              <a href="mailto:thejugnuproject@gmail.com" className="text-sm hover:underline break-all">
+                thejugnuproject@gmail.com
+              </a>
             </li>
-            <li className="flex items-start gap-3">
-              <MapPin className="w-5 h-5 flex-shrink-0 mt-1" />
-              <span className="text-sm">
-                19605 Santa Monica Blvd, Suite# 448<br />
-                West Hollywood, CA 90025
-              </span>
+            <li className="flex items-center gap-3">
+              <MapPin className="w-5 h-5 flex-shrink-0" />
+              <span className="text-sm">Pakistan</span>
             </li>
           </ul>
           <div className="mt-6">

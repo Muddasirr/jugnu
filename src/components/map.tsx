@@ -286,6 +286,57 @@ export default function PakistanMap() {
           </p>
         </div>
 
+        {/* Chayn report: Image-Based Abuse in Pakistan */}
+        <div className="pt-12 mt-8 border-t border-gray-200">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <p className="text-lg md:text-xl font-bold text-black">
+              A report by <span className="text-[#AC1514]">Chayn</span> in partnership with{" "}
+              <span className="text-[#AC1514]">The Jugnu Project</span>
+            </p>
+            <div className="flex items-center gap-3 shrink-0">
+              <img src="/chayn-logo.png" alt="Chayn" className="h-14 md:h-16 w-auto rounded" />
+              <span className="text-gray-400 text-xl" aria-hidden>&times;</span>
+              <div className="h-14 md:h-16 px-3 rounded bg-[#AC1514] flex items-center">
+                <img src="/logojugnu.svg" alt="The Jugnu Project" className="h-9 md:h-10 w-auto" />
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://reports.chayn.co/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block overflow-hidden rounded-[8px] shadow-md hover:shadow-lg transition-shadow"
+          >
+            <img
+              src="/chayn-image-abuse-report.webp"
+              alt="Explicit Harms of Non-Explicit Images: Defining Image-Based Abuse in Pakistan and Diaspora"
+              className="w-full h-auto"
+            />
+          </a>
+
+          <div className="mt-6 flex justify-end">
+            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+              <a
+                href="https://reports.chayn.co/image-based-abuse-in-pakistan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center bg-[#AC1514] text-white px-8 py-2.5 rounded-[8px] text-sm font-bold uppercase hover:bg-[#8B0E0E] transition-all"
+              >
+                Read Survivor Stories
+              </a>
+              <a
+                href="https://reports.chayn.co/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center border-2 border-[#AC1514] text-[#AC1514] px-8 py-2 rounded-[8px] text-sm font-bold uppercase hover:bg-[#AC1514] hover:text-white transition-all"
+              >
+                Read the Report
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Femicide Watch Pakistan */}
         <div className="pt-12 mt-8 border-t border-gray-200">
           <h3 className="text-2xl md:text-3xl font-extrabold text-[#AC1514] mb-4">
