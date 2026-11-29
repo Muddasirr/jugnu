@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Facebook, Linkedin, Instagram, Globe } from 'lucide-react';
+import { socialLinks } from '@/lib/socialLinks';
 
 export default function ContactPage() {
     return (
@@ -69,25 +69,11 @@ export default function ContactPage() {
                             <div className="flex items-center gap-4 py-4">
                                 <span className="font-bold text-base">Social Media:</span>
                                 <div className="flex gap-3">
-                                    <a href="https://www.instagram.com/thejugnuproject" target="_blank" rel="noopener noreferrer" className="bg-white rounded-full p-2 text-[#AC1514] hover:bg-gray-100 transition-colors">
-                                        <Instagram className="w-5 h-5" />
-                                    </a>
-                                    <a href="https://www.facebook.com/thejugnuproject" target="_blank" rel="noopener noreferrer" className="bg-white rounded-full p-2 text-[#AC1514] hover:bg-gray-100 transition-colors">
-                                        <Facebook className="w-5 h-5 fill-current" />
-                                    </a>
-                                    <a href="https://twitter.com/thejugnuproject" target="_blank" rel="noopener noreferrer" className="bg-white rounded-full p-2 text-[#AC1514] hover:bg-gray-100 transition-colors">
-                                        {/* X (Twitter) icon */}
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="currentColor"
-                                            className="w-5 h-5 pb-0.5"
-                                        >
-                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                                        </svg>
-                                    </a>
-                                    <a href="https://www.linkedin.com/company/thejugnuproject" target="_blank" rel="noopener noreferrer" className="bg-white rounded-full p-2 text-[#AC1514] hover:bg-gray-100 transition-colors">
-                                        <Linkedin className="w-5 h-5 fill-current" />
-                                    </a>
+                                    {socialLinks.map(({ label, href, Icon, filled }) => (
+                                        <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="bg-white rounded-full p-2 text-[#AC1514] hover:bg-gray-100 transition-colors">
+                                            <Icon className={`w-5 h-5 ${filled ? 'fill-current' : ''}`} />
+                                        </a>
+                                    ))}
 
                                 </div>
                             </div>

@@ -1,4 +1,5 @@
-import { Gift, Mail, Candy, Instagram, Facebook, Youtube, Phone, MapPin } from "lucide-react";
+import { Gift, Mail, Candy, Phone, MapPin } from "lucide-react";
+import { socialLinks } from "@/lib/socialLinks";
 
 const Footer = () => {
   return (
@@ -112,27 +113,18 @@ const Footer = () => {
 
           {/* Social Media Icons */}
           <div className="flex justify-center gap-4 mb-8">
-            <a
-              href="#"
-              className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-              aria-label="Instagram"
-            >
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a
-              href="#"
-              className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-              aria-label="Facebook"
-            >
-              <Facebook className="w-5 h-5" />
-            </a>
-            <a
-              href="#"
-              className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
-              aria-label="YouTube"
-            >
-              <Youtube className="w-5 h-5" />
-            </a>
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors"
+                aria-label={label}
+              >
+                <Icon className="w-5 h-5" />
+              </a>
+            ))}
           </div>
 
           {/* Copyright */}

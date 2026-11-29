@@ -36,15 +36,6 @@ const menuItems: MenuItem[] = [
   },
   { type: "link", label: "LEGAL<br />UPDATES", href: "/legal-update" },
   { type: "link", label: "OUR<br />IMPACT", href: "/our-impact" },
-  {
-    type: "dropdown",
-    label: "ABOUT US",
-    items: [
-      { label: "About Us", href: "/about" },
-      { label: "Jugnu Story", href: "/jugnus-story" },
-      { label: "In the News", href: "/#in-the-news" },
-    ],
-  },
 ];
 
 const MenuBar = () => {

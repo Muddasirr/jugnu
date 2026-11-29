@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import MenuBar from "@/components/MenuBar";
@@ -14,8 +13,6 @@ export default function LayoutWrapper({
 }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const toggleSearch = () => setIsSearchOpen((prev) => !prev);
 
   if (isAdmin) {
     return <>{children}</>;
@@ -23,7 +20,7 @@ export default function LayoutWrapper({
 
   return (
     <>
-      <Header onSearchToggle={toggleSearch} isSearchOpen={isSearchOpen} />
+      <Header />
       <MenuBar />
       <GlobalSearchBar />
       {children}
